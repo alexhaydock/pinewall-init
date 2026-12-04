@@ -15,7 +15,7 @@ package:
 environment:
   contents:
     repositories:
-      - http://dl-cdn.alpinelinux.org/alpine/v3.24/main
+      - http://dl-cdn.alpinelinux.org/alpine/edge/main
     packages:
       - busybox
   accounts:
