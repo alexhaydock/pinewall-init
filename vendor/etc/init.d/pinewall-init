@@ -19,6 +19,10 @@ start() {
         rc-update add "$svc" default
     done
 
+    # Refresh OpenRC configuration now that we've
+    # enabled a bunch of things
+    rc-update -u
+
     # close the ebegin
     eend $?
 }
