@@ -31,14 +31,14 @@ stop() {
     echo 'noop'
 }
 
-# Run after localmount so our efivarfs is ready. We need
+# Run with `need sysfs` so our efivarfs is ready. We need
 # to schedule this as part of the boot runlevel.
 #
 # Run before hostname and networking services so we can
 # set the hostname and configure networking using injected
 # vars.
 depend() {
-        after localmount
+        need sysfs
         before hostname
         before networking
         before nftables
