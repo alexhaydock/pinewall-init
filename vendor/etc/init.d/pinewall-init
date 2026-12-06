@@ -27,16 +27,22 @@ stop() {
     echo 'noop'
 }
 
-# Run after localmount so our efivarfs is ready. We need
+# Run after sysfs so our efivarfs is ready. We need
 # to schedule this as part of the boot runlevel.
 #
 # Run before hostname and networking services so we can
 # set the hostname and configure networking using injected
 # vars.
+#
+# I also found that when I removed `before modules` this
+# stopped a bunch of things in the system working, but
+# I believe this is because modules had `before hwclock`
+# and `before hwdrivers` set.
 depend() {
-        after localmount
+        after sysfs
         before hostname
-        before modules
+        before hwclock
+        before hwdrivers
         before networking
         before nftables
 }
