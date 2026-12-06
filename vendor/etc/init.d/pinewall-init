@@ -19,10 +19,6 @@ start() {
         rc-update add "$svc" default
     done
 
-    # Refresh OpenRC configuration now that we've
-    # enabled a bunch of things
-    rc-update -u
-
     # close the ebegin
     eend $?
 }
@@ -31,15 +27,16 @@ stop() {
     echo 'noop'
 }
 
-# Run with `need sysfs` so our efivarfs is ready. We need
+# Run after localmount so our efivarfs is ready. We need
 # to schedule this as part of the boot runlevel.
 #
 # Run before hostname and networking services so we can
 # set the hostname and configure networking using injected
 # vars.
 depend() {
-        need sysfs
+        after localmount
         before hostname
+        before modules
         before networking
         before nftables
 }
